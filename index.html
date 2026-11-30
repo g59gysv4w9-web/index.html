@@ -1,1 +1,133 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY AUTO DATA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1520;color:#edf4fa;font-family:Arial,Tahoma,sans-serif}
+header{padding:24px;background:#142333;border-bottom:2px solid #54c7a5}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#54c7a5}
+main{max-width:900px;margin:25px auto;padding:15px}
+.card{background:#142333;border:1px solid #29445a;border-radius:14px;padding:20px;margin-bottom:16px}
+h2{font-size:19px}
+p{color:#a9bac8;line-height:1.8}
+label{display:block;margin:12px 0 6px;color:#a9bac8}
+input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #29445a;background:#0c1520;color:white;font-size:16px}
+button{background:#54c7a5;color:#092018;border:0;border-radius:8px;padding:13px 22px;font-weight:bold;font-size:16px;margin-top:15px;cursor:pointer}
+.result{display:none;background:#0c1520;border:1px solid #54c7a5;border-radius:10px;padding:16px;margin-top:18px;line-height:1.9}
+small{color:#a9bac8}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MY <span>AUTO</span> DATA</div>
+<p>Automotive Repair Information</p>
+</header>
+<main>
+<section class="card">
+<h2>بيانات السيارة</h2>
+<label>الشركة</label>
+<select id="make">
+<option>Kia</option>
+<option>Hyundai</option>
+<option>Toyota</option>
+<option>Nissan</option>
+<option>Honda</option>
+<option>BMW</option>
+<option>Mercedes-Benz</option>
+<option>Ford</option>
+<option>Chevrolet</option>
+<option>Lexus</option>
+<option>Mitsubishi</option>
+<option>Mazda</option>
+</select>
+<label>الموديل</label>
+<input id="model" placeholder="مثال: Optima">
+<label>السنة</label>
+<input id="year" type="number" placeholder="2015">
+<label>المحرك</label>
+<input id="engine" placeholder="مثال: G4NA">
+</section>
+
+<section class="card">
+<h2>البحث عن كود العطل</h2>
+<label>Fault Code (DTC)</label>
+<input id="dtc" placeholder="مثال: P0300">
+<button onclick="searchCode()">بحث عن الكود</button>
+<div id="result" class="result"></div>
+</section>
+
+<section class="card">
+<h2>معلومات الإصلاح</h2>
+<p>• شرح أكواد الأعطال</p>
+<p>• مواقع القطع والحساسات</p>
+<p>• مخططات الأسلاك والموصلات</p>
+<p>• إجراءات الفحص والقياسات</p>
+<p>• المواصفات والعزوم</p>
+<p>• أسباب الأعطال والحلول</p>
+</section>
+
+<section class="card">
+<h2>تنبيه</h2>
+<small>
+هذه نسخة تجريبية ببيانات محدودة.
+لا تتصل بالسيارة ولا تقرأ كمبيوتر المحرك.
+استخدم جهاز XTOOL لقراءة الأكواد.
+المعلومات المعروضة أمثلة تعليمية وليست تعليمات إصلاح خاصة بسيارة معينة.
+</small>
+</section>
+</main>
+
+<script>
+function searchCode(){
+const code=document.getElementById("dtc").value.trim().toUpperCase();
+const result=document.getElementById("result");
+const make=document.getElementById("make").value;
+const model=document.getElementById("model").value;
+const year=document.getElementById("year").value;
+const engine=document.getElementById("engine").value;
+
+result.style.display="block";
+
+if(!code){
+result.innerHTML="الرجاء إدخال كود العطل.";
+return;
+}
+
+const database={
+"P0300":{
+title:"Random/Multiple Cylinder Misfire",
+desc:"اكتشاف اختلال احتراق عشوائي أو متعدد الأسطوانات.",
+checks:["فحص شمعات الإشعال","فحص ملفات الإشعال","فحص ضغط الوقود","فحص تسرب الهواء"]
+},
+"P0101":{
+title:"Mass Air Flow Range/Performance",
+desc:"خلل في نطاق أو أداء قراءة حساس تدفق الهواء.",
+checks:["فحص فلتر الهواء","فحص مجرى الهواء","فحص توصيلات الحساس","مراجعة قراءة الحساس"]
+}
+};
+
+const item=database[code];
+
+if(!item){
+result.innerHTML="<h3>"+code+"</h3><p>هذا الكود غير موجود في قاعدة بيانات النسخة التجريبية.</p>";
+return;
+}
+
+result.innerHTML=
+"<h3>"+code+" — "+item.title+"</h3>"+
+"<p>"+item.desc+"</p>"+
+"<h3>فحوصات أولية:</h3><ul>"+
+item.checks.map(x=>"<li>"+x+"</li>").join("")+
+"</ul>"+
+"<p>السيارة: "+make+" "+model+" "+year+" — "+engine+"</p>"+
+"<small>معلومات عامة توضيحية، وليست بيانات إصلاح مؤكدة لهذه السيارة.</small>";
+}
+</script>
+</body>
+</html>
+
