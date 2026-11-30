@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142333">
+<title>MY AUTO DATA — نسخة تجريبية</title>
+<style>
+:root{--bg:#0c1520;--panel:#142333;--panel2:#1b3043;--line:#29445a;--text:#edf4fa;--muted:#a9bac8;--accent:#54c7a5;--warn:#f2c879}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1420,#102538);color:var(--text);font-family:Arial,Tahoma,sans-serif}
+header{padding:22px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800;letter-spacing:.4px}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:13px;margin-top:6px}
+main{max-width:1120px;margin:26px auto;padding:0 18px}.hero{background:linear-gradient(110deg,#1b3b4d,#142333);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+h1{font-size:23px;margin:0 0 8px}.hero p{color:var(--muted);margin:0;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+h2{font-size:17px;margin:0 0 15px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+input,select{width:100%;padding:12px;background:#0d1a27;border:1px solid var(--line);border-radius:9px;color:var(--text);font-size:15px}
+button{border:0;border-radius:10px;background:var(--accent);color:#092018;font-weight:800;padding:12px 18px;font-size:15px;cursor:pointer;margin-top:14px}
+button.secondary{background:#29445a;color:var(--text);margin-right:8px}
+.result{margin-top:15px;padding:15px;background:#0d1a27;border:1px solid var(--line);border-radius:12px;line-height:1.8;display:none}
+.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#254d49;color:#9af0d6;font-size:12px;margin-bottom:8px}
+.note{font-size:12px;color:var(--muted);line-height:1.8}.full{grid-column:1/-1}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:26px}
+ul{padding-right:20px;margin:8px 0}li{margin:5px 0}
+@media(max-width:700px){.grid,.fields{grid-template-columns:1fr}.full{grid-column:auto}.brand{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">MY <span>AUTO</span> DATA</div><div class="tag">معلومات الإصلاح — النسخة التجريبية الأولى</div></div>
+ <div class="tag">نسخة خاصة للتجربة • بدون اتصال بالسيارة</div>
+</header>
+<main>
+ <section class="hero">
+  <h1>مرحباً بك في MY AUTO DATA</h1>
+  <p>مرجع فني يساعدك بعد قراءة كود العطل بجهاز الفحص: أدخل بيانات السيارة والكود للوصول إلى بطاقة معلومات أولية. هذه النسخة واجهة تجريبية ببيانات توضيحية، وليست قاعدة بيانات إصلاح مكتملة.</p>
+ </section>
+ <div class="grid">
+  <section class="card">
+   <h2>1 — بيانات السيارة</h2>
+   <div class="fields">
+    <div><label for="make">الشركة</label><select id="make"><option>Kia</option><option>Hyundai</option><option>Toyota</option><option>Nissan</option><option>Honda</option><option>BMW</option><option>Mercedes-Benz</option><option>Ford</option><option>Chevrolet</option><option>Lexus</option><option>Mitsubishi</option><option>Mazda</option></select></div>
+    <div><label for="model">الموديل</label><input id="model" value="Optima" placeholder="مثال: Optima"></div>
+    <div><label for="year">السنة</label><input id="year" type="number" value="2015"></div>
+    <div><label for="engine">المحرك</label><input id="engine" value="G4NA" placeholder="مثال: G4NA"></div>
+   </div>
+  </section>
+  <section class="card">
+   <h2>2 — البحث عن كود العطل</h2>
+   <label for="dtc">رمز العطل (DTC)</label>
+   <input id="dtc" placeholder="مثال: P0300" autocapitalize="characters">
+   <button onclick="lookup()">عرض معلومات الكود</button>
+   <button class="secondary" onclick="document.getElementById('dtc').value='P0300';lookup()">تجربة مثال</button>
+   <div id="result" class="result" aria-live="polite"></div>
+  </section>
+  <section class="card full">
+   <h2>3 — أقسام معلومات الإصلاح المخطط لها</h2>
+   <div class="fields">
+    <div><span class="pill">ضمن نطاق المشروع</span><ul><li>شرح أكواد الأعطال وأسبابها المحتملة</li><li>مواقع القطع والحساسات</li><li>مخططات الأسلاك والموصلات</li></ul></div>
+    <div><span class="pill">ضمن نطاق المشروع</span><ul><li>خطوات الفحص والقياسات</li><li>المواصفات والعزوم والسوائل</li><li>إجراءات الإصلاح والحلول</li></ul></div>
+   </div>
+   <p class="note">مخططات الأسلاك وبيانات المواقع الخاصة بكل سيارة تحتاج إلى مصادر فنية موثوقة ومرخّصة، وسيتم إضافتها بعد التحقق من مطابقة السنة والمحرك والسوق.</p>
+  </section>
+  <section class="card full">
+   <h2>مهم قبل الاستخدام</h2>
+   <p class="note">هذه النسخة لا تتصل بمنفذ OBD ولا تقرأ كمبيوتر السيارة ولا تعرض Live Data ولا تنفذ اختبارات تشخيصية. استخدم XTOOL لقراءة الأكواد، ثم أدخل الكود هنا. لا تعتمد على المثال التوضيحي لاتخاذ قرار إصلاح أو استبدال قطعة.</p>
+  </section>
+ </div>
+</main>
+<footer>MY AUTO DATA • Prototype 0.1 • تجربة أولية محلية</footer>
+<script>
+const db={
+ P0300:{title:"اكتشاف اختلال احتراق عشوائي/متعدد الأسطوانات",desc:"تم تسجيل اختلال احتراق في أسطوانة واحدة أو أكثر دون تحديد أسطوانة بعينها.",checks:["افحص بيانات Freeze Frame وسجّل ظروف ظهور الكود بجهاز الفحص.","افحص شمعات الإشعال وملفات الإشعال والتوصيلات بصرياً.","تحقق من تسرب الهواء وضغط الوقود وفق مواصفات المحرك.","أجرِ اختبار ضغط الأسطوانات عند الحاجة وبحسب دليل الصيانة."],warning:"هذه معلومات عامة فقط؛ ترتيب الفحص والمواصفات يختلفان حسب السيارة والمحرك."},
+ P0101:{title:"نطاق/أداء دائرة حساس قياس الهواء MAF",desc:"إشارة حساس تدفق الهواء قد لا تتوافق مع ظروف تشغيل المحرك.",checks:["افحص مجرى الهواء وفلتر الهواء وأي تسرب بعد الحساس.","افحص موصل الحساس والأسلاك والتغذية والأرضي وفق مخطط السيارة.","قارن قراءة MAF مع مواصفات المصنع وظروف التشغيل."],warning:"لا تستبدل الحساس قبل إجراء الفحوصات ومراجعة مواصفات السيارة."}
+};
+function lookup(){
+ const code=document.getElementById('dtc').value.trim().toUpperCase();
+ const r=document.getElementById('result');r.style.display='block';
+ if(!code){r.innerHTML="أدخل رمز العطل أولاً.";return;}
+ const item=db[code];
+ const car=[document.getElementById('make').value,document.getElementById('model').value,document.getElementById('year').value,document.getElementById('engine').value].join(" • ");
+ if(!item){r.innerHTML='<span class="pill">لا توجد بطاقة في النسخة التجريبية</span><h3>'+escapeHtml(code)+'</h3><p>لم تتم إضافة شرح موثّق لهذا الكود في النموذج الأولي.</p><p class="note">السيارة: '+escapeHtml(car)+'</p><p class="note">في النسخة القادمة تُربط الأكواد ببيانات السيارة والمحرك والمخططات الصحيحة.</p>';return;}
+ r.innerHTML='<span class="pill">مثال توضيحي — ليس مرجعاً نهائياً</span><h3>'+escapeHtml(code)+' — '+item.title+'</h3><p>'+item.desc+'</p><b>فحوصات أولية مقترحة:</b><ul>'+item.checks.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="note">'+item.warning+'</p><p class="note">السيارة المدخلة: '+escapeHtml(car)+'</p>';
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body></html>
